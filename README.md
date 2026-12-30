@@ -23,7 +23,13 @@ Tap a number or tile to open that sensor. The cards only read; nothing here send
 
 ## Install
 
-With [HACS](https://hacs.xyz): ⋮ → *Custom repositories*, add `https://github.com/pbuckley4192/bmw-330e-home-assistant` as type **Dashboard**, then download it and go to step 3. Or by hand:
+### With HACS
+
+[![Open this repository in HACS in your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pbuckley4192&repository=bmw-330e-home-assistant&category=plugin)
+
+Press the button, add the repository, then press **Download** and go to step 3 below. If the button doesn't work, open [HACS](https://hacs.xyz), go to ⋮ → *Custom repositories* and add `https://github.com/pbuckley4192/bmw-330e-home-assistant` as type **Dashboard**.
+
+### By hand
 
 1. Copy `dist/bmw-330e-cards.js` to `/config/www/`.
 2. Go to *Settings* → *Dashboards* → ⋮ → *Resources* and add `/local/bmw-330e-cards.js?v=1` as a **JavaScript module**. If you can't see Resources, turn on Advanced mode in your user profile.
