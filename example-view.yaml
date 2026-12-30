@@ -10,7 +10,6 @@ sections:
     cards:
       - type: custom:bmw-330e-3d-card
       - type: custom:bmw-330e-status-card
-      # price: 0.18   # add to the status and trips cards to show costs
   # A map, only when the car is out
   - type: grid
     column_span: 3

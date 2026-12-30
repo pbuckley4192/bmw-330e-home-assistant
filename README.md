@@ -39,7 +39,7 @@ All are optional and work on all three cards unless noted.
 | --- | --- | --- |
 | `prefix` | `330e_iperformance` | The start of your car's entity names. An area in front, as in `sensor.driveway_330e_iperformance_…`, is found on its own |
 | `charger` | `car_charger` | The start of your zappi's entity names, or `false` for none |
-| `price` | none | What you pay per kWh, such as `0.18`, or a sensor. Costs are hidden without it |
+| `price` | from the Energy dashboard | What you pay per kWh, such as `0.18`, or a sensor. By default it's the grid price set in Home Assistant's Energy dashboard. `false` hides costs |
 | `units` | `km` | Or `mi` |
 | `currency` | from Home Assistant | Such as `€` |
 | `steering` | from the car | `right` or `left`. CarData names doors "driver" and "passenger", so the card has to know which side that is. It reads the country from the car's details |
