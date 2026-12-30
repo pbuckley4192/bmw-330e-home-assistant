@@ -6,9 +6,11 @@ A Home Assistant dashboard for a BMW 330e iPerformance (F30, 2016 to 2018), buil
 
 | Card | What it shows |
 | --- | --- |
-| `bmw-330e-3d-card` | The car in 3D: spin it, zoom, double-tap to reset. All four doors, the bonnet and the boot open when the real ones do. Shows charging, battery, range and where the car is |
+| `bmw-330e-3d-card` | The car in 3D: spin it, zoom, double-tap to reset. All four doors, the bonnet and the boot open when the real ones do, and so does the charge flap when it's plugged in. Shows charging, battery and petrol levels, both ranges and where the car is |
 | `bmw-330e-status-card` | What it takes to fill up (worked out from your real charges, so losses are included), the last charge, petrol, and anything the car says is due or overdue. Tyres and the 12V battery appear when there is something current to say |
 | `bmw-330e-trips-card` | Distance by week and month from the odometer, energy charged, and your latest charges |
+
+If you have a zappi, it stands beside the car whenever the car is home. Its cable runs to the charge port when this car is plugged in, and is looped round the unit when nothing is. Its display shows the real status, mode, power and energy. The bolt is green while charging, blue when connected, red for a fault and grey otherwise, which is this card's scheme and may not match your zappi's own light. Any other charger is drawn as a plain post.
 
 Tap a number or tile to open that sensor. The cards only read; nothing here sends a command to the car.
 
@@ -44,6 +46,8 @@ All are optional and work on all three cards unless noted.
 | `currency` | from Home Assistant | Such as `€` |
 | `steering` | from the car | `right` or `left`. CarData names doors "driver" and "passenger", so the card has to know which side that is. It reads the country from the car's details |
 | `color` | from the car | A BMW colour such as `black sapphire` or `estoril`, or a hex colour such as `"#15429b"` |
+| `charger_color` | `white` | The zappi in the 3D view: `white` or `black` |
+| `tank` | `41` | Fuel tank size in litres, for the petrol gauge. The car sends litres, not a percentage |
 | `show` | `4` | Rows in the list before "Show all". Distance card |
 | `road_factor` | `1.3` | Guesses the road distance home from the straight line. Status card |
 | `entities` | none | Use other sensors, such as `entities: {soc: sensor.other}`. The names are in [`src/car.js`](src/car.js) |

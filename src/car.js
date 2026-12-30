@@ -20,6 +20,12 @@ function perPercent(r) {
   return content && soc ? content / soc / 0.88 : 0.058;
 }
 
+// How full the tank is. The F30 330e's holds 41 litres.
+function fuelLevel(r) {
+  const litres = r.num('fuel');
+  return litres === undefined ? undefined : Math.min(100, (litres / (r.config.tank ?? 41)) * 100);
+}
+
 // Every condition-based service item the car reports, whatever it's called.
 function services(r) {
   return Object.values(r.hass.states).filter((s) => s.attributes.cbs_id !== undefined
@@ -148,10 +154,20 @@ register({
     };
   },
 
+  // It runs on both, so show both. BMW sends litres, not a percentage.
+  gauges: (r, v) => {
+    const km = r.km('fuel_range');
+    return [
+      { key: 'soc', name: 'Battery', icon: 'mdi:battery', level: v.soc, low: v.soc < 10, limit: v.target },
+      { key: 'fuel', name: 'Petrol', icon: 'mdi:gas-station', kind: 'fuel', level: fuelLevel(r), low: km < 80 },
+    ];
+  },
+
   stats: (r, v) => [
     ['soc', v.soc === undefined ? '–' : `${Math.round(v.soc)}%`, 'Battery'],
     ['range', r.dist(v.range), 'Electric'],
-    ['fuel_range', r.dist(r.km('fuel_range')), 'Petrol'],
+    ['fuel', r.num('fuel') === undefined ? '–' : `${Math.round(r.num('fuel'))} L`, r.num('fuel') === undefined ? 'Petrol' : `Petrol · ${Math.round(fuelLevel(r))}%`],
+    ['fuel_range', r.dist(r.km('fuel_range')), 'On petrol'],
     v.charging && v.session ? ['charging', `${v.session.toFixed(1)} kWh`, 'This charge'] : undefined,
   ],
   tiles,
@@ -181,11 +197,15 @@ register({
     source: 'https://sketchfab.com/3d-models/bmw-m3-sedan-topaz-blue-car-981462d1149b48628fc3d8d993a3f959',
     paintLook: [0.75, 0.28],
     // Metres: +z is the front, +x is the car's left, y = 0 is the ground.
-    port: [0.9, 0.74, 1.0],
+    port: [0.804, 0.787, 1.075],
     portAz: 0.95,
+    restAz: 0.85, // when nothing's happening but the zappi is in view
+    // Where the zappi stands, which way it faces, and where its cable lies on the ground, car end first.
+    charger: { at: [0.7, 3.0], face: 0.75, cable: [[1.2, 1.25], [1.42, 1.9], [1.35, 2.6], [1.1, 3.05]] },
     lamp: [0.64, 0.66, 2.1],
     axles: { front: 1.515, rear: -1.275 },
     hinges: {
+      port: [[0.862, 0, 1.187], 'y', -1.95],
       door_fl: [[0.86, 0, 0.9], 'y', -1], door_fr: [[-0.86, 0, 0.9], 'y', 1],
       door_rl: [[0.86, 0, -0.2], 'y', -1], door_rr: [[-0.86, 0, -0.2], 'y', 1],
       bonnet: [[0, 0.98, 0.95], 'x', -0.75], boot: [[0, 1.06, -1.72], 'x', 1.1],

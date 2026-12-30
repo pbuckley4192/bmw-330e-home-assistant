@@ -4,12 +4,14 @@
 
 | Work | By | Licence | Changes |
 | --- | --- | --- | --- |
-| 3D model ["BMW M3 Sedan topaz blue car"](https://sketchfab.com/3d-models/bmw-m3-sedan-topaz-blue-car-981462d1149b48628fc3d8d993a3f959) | [stefrolland](https://sketchfab.com/stefrolland) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Recoloured, simplified, M3 badges and number plates removed, doors, bonnet and boot separated so they open, plain tyres and brake discs, and a simple engine cover and boot floor added |
+| 3D model ["BMW M3 Sedan topaz blue car"](https://sketchfab.com/3d-models/bmw-m3-sedan-topaz-blue-car-981462d1149b48628fc3d8d993a3f959) | [stefrolland](https://sketchfab.com/stefrolland) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Recoloured, simplified, M3 badges and number plates removed, doors, bonnet and boot separated so they open, a charge flap and socket added, plain tyres and brake discs, and a simple engine cover and boot floor added |
 | [smart-eq-home-assistant](https://github.com/jackclark/smart-eq-home-assistant) | Jack Clark | MIT | The 3D view in `src/core.js` is adapted from its 3D card, and the layout follows its cards |
 | [three.js](https://github.com/mrdoob/three.js) | three.js authors | MIT | None |
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) decoder | Arseny Kapoulkine | MIT | None |
 
 The model file came from the [Objaverse](https://huggingface.co/datasets/allenai/objaverse) copy of the Sketchfab model. The licence was checked against the model's Sketchfab page in December 2026.
+
+The zappi in the 3D view was modelled from scratch in code, using the pictures and dimensions in its manual. zappi and myenergi are trademarks of myenergi Ltd, which has nothing to do with this project.
 
 ## Works with
 
