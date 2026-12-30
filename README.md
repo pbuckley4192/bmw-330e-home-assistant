@@ -1,0 +1,74 @@
+# BMW 330e for Home Assistant
+
+A Home Assistant dashboard for a BMW 330e iPerformance (F30, 2016 to 2018), built on the sensors from the BMW CarData integration.
+
+![The 3D car, status tiles and distance chart, with example values](preview.png)
+
+| Card | What it shows |
+| --- | --- |
+| `bmw-330e-3d-card` | The car in 3D: spin it, zoom, double-tap to reset. All four doors, the bonnet and the boot open when the real ones do. Shows charging, battery, range and where the car is |
+| `bmw-330e-status-card` | What it takes to fill up (worked out from your real charges, so losses are included), the last charge, petrol, and anything the car says is due or overdue. Tyres and the 12V battery appear when there is something current to say |
+| `bmw-330e-trips-card` | Distance by week and month from the odometer, energy charged, and your latest charges |
+
+Tap a number or tile to open that sensor. The cards only read; nothing here sends a command to the car.
+
+**The model is an M3 (F80), not a 330e.** It is the closest F30 saloon I could find under a licence that allows sharing. The body is the same car with wider arches and different bumpers.
+
+## What you need
+
+- The [BMW CarData](https://github.com/kvanbiesen/bmw-cardata-ha) integration, already set up
+- Optional: a zappi, through the [myenergi](https://github.com/CJNE/ha-myenergi) integration
+
+## Install
+
+1. Copy `dist/bmw-330e-cards.js` to `/config/www/`.
+2. Go to *Settings* → *Dashboards* → ⋮ → *Resources* and add `/local/bmw-330e-cards.js?v=1` as a **JavaScript module**. If you can't see Resources, turn on Advanced mode in your user profile.
+3. Add the cards. [`example-view.yaml`](example-view.yaml) is a whole page, or use a **Manual** card:
+
+```yaml
+type: custom:bmw-330e-3d-card
+```
+
+When you update the file, raise the number after `?v=` so browsers load the new one. If the repo is public, it also works as a HACS custom repository (type: Dashboard).
+
+## Options
+
+All are optional and work on all three cards unless noted.
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `prefix` | `330e_iperformance` | The start of your car's entity names. An area in front, as in `sensor.driveway_330e_iperformance_…`, is found on its own |
+| `charger` | `car_charger` | The start of your zappi's entity names, or `false` for none |
+| `price` | none | What you pay per kWh, such as `0.18`, or a sensor. Costs are hidden without it |
+| `units` | `km` | Or `mi` |
+| `currency` | from Home Assistant | Such as `€` |
+| `steering` | from the car | `right` or `left`. CarData names doors "driver" and "passenger", so the card has to know which side that is. It reads the country from the car's details |
+| `color` | from the car | A BMW colour such as `black sapphire` or `estoril`, or a hex colour such as `"#15429b"` |
+| `show` | `4` | Rows in the list before "Show all". Distance card |
+| `road_factor` | `1.3` | Guesses the road distance home from the straight line. Status card |
+| `entities` | none | Use other sensors, such as `entities: {soc: sensor.other}`. The names are in [`src/car.js`](src/car.js) |
+
+## Good to know
+
+- **CarData sends some readings rarely.** The 12V voltage can be months old, so the card leaves it out once it's over 30 days old. "Updated" is when the car last sent something, not when Home Assistant last checked.
+- **CarData doesn't send tyre pressures for this car**, only an overall verdict. A tile appears if that isn't OK.
+- "Statutory vehicle inspection" is shown as NCT / MOT. BMW works these dates out itself, so it can say overdue after a test done elsewhere.
+- **A zappi shared by two cars** can't tell which one is plugged in. The card uses the zappi's power only when this car says it's plugged in at home.
+- Distance is the difference between odometer readings in Home Assistant's long-term statistics. If the integration was offline over a month end, those kilometres land in the next month.
+
+## Build it yourself
+
+```
+npm install
+npm run build
+```
+
+`src/core.js` is the same file here and in [ioniq-5-home-assistant](https://github.com/pbuckley4192/ioniq-5-home-assistant). Change both together. Everything about this car is in `src/car.js`.
+
+## Credits and licence
+
+The idea, and the 3D view this grew from, are [smart-eq-home-assistant](https://github.com/jackclark/smart-eq-home-assistant) by Jack Clark. The code was written with [Claude](https://claude.com).
+
+The code is [MIT](LICENSE). **The 3D model is not**: it is CC BY 4.0, by stefrolland. If you share it, keep the credit, including the line on the card. That covers `src/car.glb` and `dist/bmw-330e-cards.js`, which has the model inside. See [CREDITS.md](CREDITS.md).
+
+A personal project, not affiliated with or endorsed by BMW or anyone in the credits.
