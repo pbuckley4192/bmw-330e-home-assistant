@@ -1,15 +1,20 @@
 {
   "name": "bmw-330e-cards",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "Home Assistant cards for the BMW 330e",
   "license": "MIT AND CC-BY-4.0",
   "scripts": {
-    "build": "esbuild src/car.js --bundle --minify --format=esm --legal-comments=eof --loader:.glb=binary --outfile=dist/bmw-330e-cards.js \"--banner:js=/*! bmw-330e-cards, MIT. 3D view adapted from smart-eq-home-assistant, MIT, (c) 2026 Jack Clark. Includes: 3D model BMW M3 Sedan topaz blue car (https://sketchfab.com/3d-models/bmw-m3-sedan-topaz-blue-car-981462d1149b48628fc3d8d993a3f959) by stefrolland, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified; three.js, MIT, (c) 2010-2026 three.js authors; meshoptimizer decoder, MIT, (c) 2016-2025 Arseny Kapoulkine. */\""
+    "build": "esbuild src/car.js --bundle --minify --format=esm --legal-comments=eof --loader:.glb=binary --outfile=dist/bmw-330e-cards.js \"--banner:js=/*! bmw-330e-cards, MIT. 3D view adapted from smart-eq-home-assistant, MIT, (c) 2026 Jack Clark. Includes: 3D model BMW M3 Sedan topaz blue car (https://sketchfab.com/3d-models/bmw-m3-sedan-topaz-blue-car-981462d1149b48628fc3d8d993a3f959) by stefrolland, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), modified; three.js, MIT, (c) 2010-2026 three.js authors; meshoptimizer decoder, MIT, (c) 2016-2025 Arseny Kapoulkine. */\"",
+    "test": "node --test"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0",
-    "three": "^0.183.0"
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-no-unsanitized": "^4.1.5",
+    "globals": "^17.15.1",
+    "three": "^0.188.0"
   }
 }

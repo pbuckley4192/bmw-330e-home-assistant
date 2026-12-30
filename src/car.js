@@ -29,7 +29,7 @@ function fuelLevel(r) {
 // Every condition-based service item the car reports, whatever it's called.
 function services(r) {
   return Object.values(r.hass.states).filter((s) => s.attributes.cbs_id !== undefined
-    && s.entity_id.includes(`${r.config.prefix ?? '330e_iperformance'}_service_`));
+    && s.entity_id.includes('_service_') && r.mine(s.entity_id));
 }
 
 function tiles(r, v) {
@@ -78,7 +78,12 @@ register({
   type: 'bmw-330e',
   name: 'BMW 330e',
   url: 'https://github.com/pbuckley4192/bmw-330e-home-assistant',
+  platform: 'cardata',
   prefix: '330e_iperformance',
+  options: {
+    steering: { label: 'Steering wheel', help: 'Taken from the car\'s country if you leave this empty', selector: { select: { mode: 'dropdown', options: ['right', 'left'] } } },
+    tank: { label: 'Fuel tank, litres', selector: { number: { min: 1, max: 200, mode: 'box' } } },
+  },
   low: 10,
   listTitle: 'Latest charges',
   counters: ['odometer', 'charged'],
