@@ -7,6 +7,10 @@ const RIGHT_HAND = ['IE', 'GB', 'UK', 'MT', 'CY', 'AU', 'NZ', 'ZA', 'JP', 'IN', 
 const basics = (r) => r.obj('metadata')?.attributes.vehicle_basic_data ?? {};
 const sessions = (r) => r.obj('sessions')?.attributes.sessions ?? [];
 
+// BMW leaves readings out of some charges, so nothing in one can be counted on.
+const known = Number.isFinite;
+const filled = (s) => (known(s.displayedStartSoc) && known(s.displayedSoc) ? `${s.displayedStartSoc}% to ${s.displayedSoc}%` : undefined);
+
 // What a charge really takes from the wall per 1% of battery, losses included.
 function perPercent(r) {
   let kwh = 0;
@@ -47,8 +51,8 @@ function tiles(r, v) {
   if (last) {
     const used = last.energyConsumedFromPowerGridKwh;
     out.push({
-      icon: 'mdi:ev-station', title: `Charged ${used.toFixed(1)} kWh`, entity: r.id('sessions'),
-      sub: `${last.displayedStartSoc}% to ${last.displayedSoc}% · ${day(last.startTime * 1000)}${cost(used)}`,
+      icon: 'mdi:ev-station', title: known(used) ? `Charged ${used.toFixed(1)} kWh` : 'Charged', entity: r.id('sessions'),
+      sub: [filled(last), day(last.startTime * 1000)].filter(Boolean).join(' · ') + (known(used) ? cost(used) : ''),
     });
   }
   const fuel = r.num('fuel');
@@ -186,12 +190,13 @@ register({
   list: (r) => [...sessions(r)].sort((a, b) => b.startTime - a.startTime).map((s) => {
     const start = new Date(s.startTime * 1000);
     const price = r.price();
-    const kwh = s.energyConsumedFromPowerGridKwh ?? 0;
+    const kwh = s.energyConsumedFromPowerGridKwh;
+    const sec = s.totalChargingDurationSec;
+    const average = sec > 0 ? `${(kwh / (sec / 3600)).toFixed(1)} kW average` : '';
     return [
       `${day(start)}, ${start.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`,
-      `${s.displayedStartSoc}% to ${s.displayedSoc}% · ${Math.round(s.totalChargingDurationSec / 60)} min`,
-      `${kwh.toFixed(1)} kWh`,
-      price === undefined ? `${((kwh / (s.totalChargingDurationSec / 3600)) || 0).toFixed(1)} kW average` : `≈${r.money(kwh * price)}`,
+      [filled(s), known(sec) && `${Math.round(sec / 60)} min`].filter(Boolean).join(' · '),
+      ...(known(kwh) ? [`${kwh.toFixed(1)} kWh`, price === undefined ? average : `≈${r.money(kwh * price)}`] : ['–', '']),
     ];
   }),
 
